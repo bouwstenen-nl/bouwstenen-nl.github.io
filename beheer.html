@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prijzen beheren</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc425">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="beheer.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="8" width="36" height="28" rx="5" class="mk-body"/><rect x="7" y="3" width="10" height="8" rx="3" class="mk-stud"/><rect x="23" y="3" width="10" height="8" rx="3" class="mk-stud"/></svg>
+      <h1>Prijzen beheren</h1>
+    </div>
+    <p class="tag">Stel je opslag in. Je klanten zien de basisprijs plus jouw opslag.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="login" class="panel login" hidden>
+    <h2>Inloggen</h2>
+    <label class="fld"><span>Naam</span><input id="lNaam" autocomplete="username" autocapitalize="none" required></label>
+    <label class="fld"><span>Wachtwoord</span><input id="lPw" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="lErr"></p>
+    <button class="btn" type="submit">Inloggen</button>
+  </form>
+
+  <div id="app" hidden>
+    <p class="who" id="who" hidden></p>
+    <div class="panel std">
+      <label class="fld"><span>Standaard opslag per set</span>
+        <span class="eur"><b>€</b><input id="std" inputmode="decimal" placeholder="0"></span></label>
+      <p class="note">Geldt voor elke set waar je hieronder niets apart invult.</p>
+      <div class="row-btns">
+        <a class="btn ghost" href="./" target="_blank" rel="noopener">Bekijk je site ↗</a>
+        <button class="btn ghost" id="logout" type="button">Uitloggen</button>
+      </div>
+    </div>
+    <div class="bar"><input id="q" class="search" type="search" placeholder="Zoek een set of nummer" aria-label="Zoeken"></div>
+    <p class="count" id="count"></p>
+    <div id="list"></div>
+  </div>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+  <div class="wrap savebar-in">
+    <span id="saveMsg">Je hebt wijzigingen die nog niet zijn opgeslagen.</span>
+    <button class="btn" id="save" type="button">Opslaan</button>
+  </div>
+</div>
+
+<script type="module" src="beheer.js"></script>
+</body>
+</html>
