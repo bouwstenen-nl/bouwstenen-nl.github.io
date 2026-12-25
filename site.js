@@ -13,7 +13,7 @@ const eur = n => { n = Number(n) || 0; return "€ " + (n % 1 ? n.toFixed(2).rep
 const slug = t => t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const V = { items: [], opslag: null, shopLoaded: false, soon: false, loaded: false, onlyAvail: false, thema: "", q: "" };
 
-const rank = i => ({ beschikbaar: 0, binnenkort: 1, uitverkocht: 2 }[i.status] ?? 1);
+const rank = i => ({ beschikbaar: 0, gereserveerd: 1, binnenkort: 2, uitverkocht: 3 }[i.status] ?? 2);
 const themaOrder = t => { const i = THEMAS.indexOf(t); return i < 0 ? 99 : i; };
 const themas = () => [...new Set(V.items.map(i => i.thema || "Overig"))]
   .sort((a,b) => themaOrder(a) - themaOrder(b) || a.localeCompare(b, "nl"));
@@ -27,7 +27,9 @@ function prijs(i){
 }
 function card(i){
   const out = !V.soon && i.status === "uitverkocht";
-  const pill = (V.soon || i.status === "binnenkort") ? `<span class="pill soon">Binnenkort beschikbaar</span>` : `<span class="pill ${out?"out":"ok"}">${out?"Uitverkocht":"Beschikbaar"}</span>`;
+  const pill = (V.soon || i.status === "binnenkort") ? `<span class="pill soon">Binnenkort beschikbaar</span>`
+    : i.status === "gereserveerd" ? `<span class="pill last">Gereserveerd</span>`
+    : `<span class="pill ${out?"out":"ok"}">${out?"Uitverkocht":"Beschikbaar"}</span>`;
   const ph = i.foto
     ? `<img src="${esc(i.foto)}" alt="${esc(i.naam)}" loading="lazy" decoding="async">`
     : `<span class="empty-ph"><span class="studs"><i></i><i></i><i></i><i></i></span>Foto volgt</span>`;
